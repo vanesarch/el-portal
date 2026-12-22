@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore a digital architectural model of El Portal, extracted from Revit IFC geometry."><meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="Explore interactive exterior architectural models by Vanesa Suing Aravena."><meta name="theme-color" content="#f4f1eb">
   <title>3D models — Vanesa Suing Aravena</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
@@ -40,22 +40,27 @@
 <main id="top">
 <section class="subpage-intro max-width">
   <div><p class="project-type">Selected work / Digital modelling</p><h1>3D models<span>.</span></h1></div>
-  <p>Digital building models support the exploration of space, envelope, massing and construction geometry. Inspect the architecture from any angle.</p>
+  <p>Hold and drag each architectural model to rotate around the complete building, examining its massing, materials and façades from different angles.</p>
 </section>
 <section class="model-section max-width">
-  <div class="category-heading"><div><p class="project-type">El Portal Multifamily</p><h2>Architectural model</h2></div><p>Geometry extracted from the Revit IFC model and prepared for interactive viewing in your browser.</p></div>
-  <div class="model-options" aria-label="Model display">
-    <button class="model-option" type="button" aria-pressed="true" data-model="assets/models/el-portal.glb" data-poster="assets/models/el-portal-model.webp">Complete building</button>
-    <button class="model-option" type="button" aria-pressed="false" data-model="assets/models/el-portal-cutaway.glb" data-poster="assets/models/el-portal-cutaway.webp">Roof-off study</button>
+  <div class="category-heading"><div><p class="project-type">Exterior studies</p><h2 id="exterior-project-title">El Portal Multifamily</h2></div><p id="exterior-project-description">Four residences and their exterior envelope, shared site and roof forms.</p></div>
+  <div class="exterior-projects" aria-label="Choose a project">
+    <button type="button" class="exterior-project" data-project="el-portal" aria-pressed="true">
+      <img src="assets/models/el-portal-exterior.webp" alt="" width="160" height="100"><span><strong>El Portal Multifamily</strong><small>Residential development</small></span><span class="project-select-chevron" aria-hidden="true">↗</span>
+    </button>
+    <button type="button" class="exterior-project" data-project="aguila-mora" aria-pressed="false">
+      <img src="assets/models/aguila-mora.webp" alt="" width="160" height="100"><span><strong>Casa Águila Mora</strong><small>Exterior architectural study</small></span><span class="project-select-chevron" aria-hidden="true">↗</span>
+    </button>
   </div>
-  <div class="model-frame">
-    <model-viewer id="building-model" src="assets/models/el-portal.glb" poster="assets/models/el-portal-model.webp" alt="Interactive three-dimensional architectural model of El Portal" camera-controls touch-action="pan-y" shadow-intensity="0.8" camera-orbit="140deg 60deg auto" field-of-view="30deg" min-field-of-view="15deg" max-field-of-view="70deg" loading="eager" interaction-prompt="none"></model-viewer><p id="model-message" class="model-message" role="status">Loading model…</p>
-    <div class="model-top"><span>El Portal · Building model</span><button type="button" class="model-control" id="model-fullscreen" aria-label="Expand model viewer" title="Full screen">⛶</button></div>
-    <div class="model-bottom"><span>Drag to orbit · Scroll or pinch to zoom</span><button type="button" class="model-control reset-model" id="model-reset">Reset view ↻</button></div>
+  <div class="model-frame exterior-frame">
+    <model-viewer id="building-model" src="assets/models/el-portal-exterior.glb" poster="assets/models/el-portal-exterior.webp" alt="Interactive exterior architectural model of El Portal" camera-controls disable-pan disable-zoom disable-tap orbit-sensitivity="1" interpolation-decay="16" touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="0.85" camera-orbit="45deg 55deg 90%" field-of-view="30deg" min-camera-orbit="auto 24deg auto" max-camera-orbit="auto 85deg auto" loading="eager" interaction-prompt="none"></model-viewer>
+    <p id="model-message" class="model-message" role="status">Loading exterior model…</p>
+    <div class="model-top"><span id="exterior-viewer-title">El Portal Multifamily</span><button type="button" class="model-control" id="model-fullscreen" aria-label="Expand model viewer" title="Full screen">⛶</button></div>
+    <div class="model-bottom exterior-controls"><span>Hold and drag to rotate · Swipe on mobile</span><div class="orbit-actions"><button type="button" class="model-control" id="model-left" aria-label="Rotate model left 90 degrees" title="Previous façade">←</button><button type="button" class="model-control reset-model" id="model-reset">Reset view ↻</button><button type="button" class="model-control" id="model-right" aria-label="Rotate model right 90 degrees" title="Next façade">→</button></div></div>
   </div>
-  <div class="model-meta"><div><strong>Software</strong><p>Revit · IFC</p></div><div><strong>Study</strong><p>Building geometry and envelope</p></div><div><strong>Explore</strong><p>360° orbit and perspective</p></div></div>
+  <div class="model-meta"><div><strong>Source</strong><p>SketchUp · Blender</p></div><div><strong>Study</strong><p>Massing and façades</p></div><div><strong>Explore</strong><p>360° rotation at your own pace</p></div></div>
 </section>
-<section class="related-work max-width"><h2>From model to visualisation.</h2><div><a class="text-link" href="drawings.html">Architectural drawings <span aria-hidden="true">↗</span></a><a class="text-link" href="el-portal.html">Rendered virtual tour <span aria-hidden="true">↗</span></a></div></section></main>
+<section class="related-work max-width" id="related-model-work"><h2>Explore El Portal in detail.</h2><div><a class="text-link" href="drawings.html">Architectural drawings <span aria-hidden="true">↗</span></a><a class="text-link" href="el-portal.html">Rendered virtual tour <span aria-hidden="true">↗</span></a></div></section></main>
 <footer class="site-footer max-width"><span>© Vanesa Suing Aravena</span><span>Architecture and visualisation · Adelaide, Australia</span><a href="#top">Back to top ↑</a></footer>
 </body>
 </html>
