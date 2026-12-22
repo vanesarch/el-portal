@@ -1,13 +1,17 @@
-# El Portal — interactive architectural tour
+# Vanesa Suing Aravena — Architecture portfolio
 
-A static, responsive architectural portfolio by Vanesa Suing Aravena. Six equirectangular panoramas were rendered directly from the original Blender Studio scene.
+A responsive static architecture portfolio hosted on GitHub Pages.
 
-## Host on GitHub Pages
+- Home: selected work and professional profile.
+- Drawings: model-derived floor plan, site plan and elevation studies from the supplied El Portal IFC export.
+- 3D Models: interactive complete building and roof-off studies, compressed as glTF with Draco.
+- Visualisation: six Blender-rendered 360° panoramas, project imagery and film.
 
-Publish the repository's root from the main branch in Settings → Pages. The site requires no server or build step. All resources, including the Pannellum viewer, are stored locally and use relative URLs.
-
-For local preview, open through a static HTTP server, for example `python -m http.server 8000` from the repository directory.
+The site uses relative URLs and requires no server or build step. Publish the repository root from the main branch. To preview locally, run a static HTTP server in the repository root.
 
 ## Credits
 
-Project imagery and architectural visualisation by Vanesa Suing Aravena. The 360° renderer is Pannellum 2.5.6 under the MIT license (see `vendor/pannellum-license.txt`). The locally hosted DM Sans font is provided under the SIL Open Font License.
+Project model, imagery and architectural visualisation: Vanesa Suing Aravena.
+The panorama viewer is Pannellum 2.5.6 (MIT).
+The model viewer is Google model-viewer 4.1.0 (Apache 2.0), with Draco 1.5.7 decoders (Apache 2.0).
+DM Sans is locally hosted under the SIL Open Font License.

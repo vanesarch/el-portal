@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a digital architectural model of El Portal, extracted from Revit IFC geometry."><meta name="theme-color" content="#f4f1eb">
+  <title>3D models — Vanesa Suing Aravena</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script>window.ModelViewerElement = { dracoDecoderLocation: new URL("vendor/draco/", document.baseURI).href };</script><script type="module" src="vendor/model-viewer.min.js"></script><script defer src="models.js"></script>
+</head>
+<body>
+<header class="site-header max-width">
+  <a class="brand" href="index.html">Vanesa Suing <span>Aravena</span></a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="drawings.html">Drawings</a>
+    <a href="models.html" aria-current="page">3D Models</a>
+    <a href="el-portal.html">Visualisation</a>
+    <a href="index.html#about">About</a>
+  </nav>
+</header>
+<aside class="profile-rail max-width" aria-label="Profile and contact">
+  <a class="profile-link" href="index.html#about" aria-label="About Vanesa Suing Aravena">
+    <img src="assets/profile/vanesa.webp" alt="Vanesa Suing Aravena" width="82" height="82">
+    <span>Profile</span>
+  </a>
+  <a class="profile-link" href="https://www.linkedin.com/in/vanesa-suing/" target="_blank" rel="noopener noreferrer" aria-label="Vanesa's LinkedIn profile">
+    <span class="profile-icon linkedin-icon" aria-hidden="true">in</span>
+    <span>LinkedIn</span>
+  </a>
+  <a class="profile-link" href="mailto:vanesa.suing@gmail.com" aria-label="Email Vanesa at vanesa.suing@gmail.com">
+    <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="1"/><path d="m4 7 8 6 8-6"/></svg></span>
+    <span>Email</span>
+  </a>
+  <a class="profile-link" href="assets/profile/Vanesa-Suing-Aravena-Resume.pdf" target="_blank" rel="noopener" aria-label="View Vanesa's PDF resume">
+    <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg></span>
+    <span>Résumé</span>
+  </a>
+</aside>
+<main id="top">
+<section class="subpage-intro max-width">
+  <div><p class="project-type">Selected work / Digital modelling</p><h1>3D models<span>.</span></h1></div>
+  <p>Digital building models support the exploration of space, envelope, massing and construction geometry. Inspect the architecture from any angle.</p>
+</section>
+<section class="model-section max-width">
+  <div class="category-heading"><div><p class="project-type">El Portal Multifamily</p><h2>Architectural model</h2></div><p>Geometry extracted from the Revit IFC model and prepared for interactive viewing in your browser.</p></div>
+  <div class="model-options" aria-label="Model display">
+    <button class="model-option" type="button" aria-pressed="true" data-model="assets/models/el-portal.glb" data-poster="assets/models/el-portal-model.webp">Complete building</button>
+    <button class="model-option" type="button" aria-pressed="false" data-model="assets/models/el-portal-cutaway.glb" data-poster="assets/models/el-portal-cutaway.webp">Roof-off study</button>
+  </div>
+  <div class="model-frame">
+    <model-viewer id="building-model" src="assets/models/el-portal.glb" poster="assets/models/el-portal-model.webp" alt="Interactive three-dimensional architectural model of El Portal" camera-controls touch-action="pan-y" shadow-intensity="0.8" camera-orbit="140deg 60deg auto" field-of-view="30deg" min-field-of-view="15deg" max-field-of-view="70deg" loading="eager" interaction-prompt="none"></model-viewer><p id="model-message" class="model-message" role="status">Loading model…</p>
+    <div class="model-top"><span>El Portal · Building model</span><button type="button" class="model-control" id="model-fullscreen" aria-label="Expand model viewer" title="Full screen">⛶</button></div>
+    <div class="model-bottom"><span>Drag to orbit · Scroll or pinch to zoom</span><button type="button" class="model-control reset-model" id="model-reset">Reset view ↻</button></div>
+  </div>
+  <div class="model-meta"><div><strong>Software</strong><p>Revit · IFC</p></div><div><strong>Study</strong><p>Building geometry and envelope</p></div><div><strong>Explore</strong><p>360° orbit and perspective</p></div></div>
+</section>
+<section class="related-work max-width"><h2>From model to visualisation.</h2><div><a class="text-link" href="drawings.html">Architectural drawings <span aria-hidden="true">↗</span></a><a class="text-link" href="el-portal.html">Rendered virtual tour <span aria-hidden="true">↗</span></a></div></section></main>
+<footer class="site-footer max-width"><span>© Vanesa Suing Aravena</span><span>Architecture and visualisation · Adelaide, Australia</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
