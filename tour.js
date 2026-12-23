@@ -7,7 +7,11 @@ const stops = [
   { id: "kitchen", name: "Kitchen", position: [16.2761, 21.1265, 2.254], heading: 1.954257, yaw: 0 },
   { id: "threshold", name: "Living entry", position: [14.8492, 21.6138, 2.238], heading: 2.75352, yaw: 0 },
   { id: "living", name: "Lounge", position: [13.17, 21.05, 2.015], heading: -2.922618, yaw: 0 },
-  { id: "lounge", name: "Dining", position: [12.258, 20.84, 2.324], heading: -2.597395, yaw: 0 }
+  { id: "lounge", name: "Dining", position: [12.258, 20.84, 2.324], heading: -2.597395, yaw: 0 },
+  { id: "garden", name: "Internal garden", position: [16.75, 15.69, 2.15], heading: 2.029534, yaw: 0 },
+  { id: "bedroom-primary", name: "Primary bedroom", position: [14.2, 24.68, 2.13], heading: 0.337664, yaw: 0 },
+  { id: "bedroom-secondary", name: "Second bedroom", position: [20.16, 15.51, 2.13], heading: -2.047367, yaw: 0 },
+  { id: "bathroom", name: "Bathroom", position: [21.17, 16.68, 2.12], heading: 0.383401, yaw: 0 }
 ];
 
 const viewerElement = document.getElementById("panorama");
@@ -133,8 +137,13 @@ document.addEventListener("fullscreenchange", () => {
 });
 
 updateLocation(0);
-const scenes = Object.fromEntries(stops.map((stop, index) => {
-  const neighbors = [stops[index - 1], stops[index + 1]].filter(Boolean);
+const scenes = Object.fromEntries(stops.map(stop => {
+  const neighborIds = {
+    arrival: ["approach"], approach: ["arrival", "kitchen"], kitchen: ["approach", "threshold"],
+    threshold: ["kitchen", "living"], living: ["threshold", "lounge"], lounge: ["living", "garden"],
+    garden: ["lounge", "bedroom-secondary"], "bedroom-secondary": ["garden", "bathroom"], bathroom: ["bedroom-secondary"]
+  }[stop.id] || [];
+  const neighbors = neighborIds.map(id => stops.find(item => item.id === id)).filter(Boolean);
   return [stop.id, {
     type: "equirectangular",
     panorama: "assets/panoramas/" + stop.id + ".jpg",

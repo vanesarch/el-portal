@@ -545,4 +545,9 @@ h1 span { color: var(--brand); }
   .model-gallery:has(> .model-gallery-card:nth-child(6):last-child) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
+}.private-gallery-title { font-size: clamp(27px,3vw,42px); font-weight: 500; letter-spacing: -.045em; margin: 48px 0 20px; }
+.private-gallery { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 12px; }
+.private-gallery img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #e6ded3; }
+.private-gallery a { display: block; cursor: zoom-in; }
+@media (min-width: 951px) { .locations { grid-template-columns: repeat(5,minmax(0,1fr)); } }
+@media (max-width: 610px) { .private-gallery { grid-template-columns: 1fr; gap: 18px; } .private-gallery-title { margin-top: 34px; } }
