@@ -1,17 +1,18 @@
 const projects = {
   "el-portal": {
     name: "El Portal Multifamily",
-    model: "assets/models/el-portal-exterior.glb",
-    poster: "assets/models/el-portal-exterior.webp",
+    model: "assets/models/el-portal-exterior.glb?v=maqueta-materials",
+    poster: "assets/models/el-portal-exterior.webp?v=maqueta-materials",
     orbit: "45deg 55deg",
-    description: "Four residences and their exterior envelope, shared site and roof forms.",
+    description: "Four residences framed as a textured architectural scale model, with paved paths, planted gardens and outdoor seating.",
     viewAspect: "4 / 3",
     views: [
       { src: "assets/models/views/el-portal/overview.webp", title: "Overall site composition", detail: "Axonometric", alt: "Rendered scale model showing all four residences and their central courtyard" },
       { src: "assets/models/views/el-portal/rear.webp", title: "Opposite site perspective", detail: "Axonometric", alt: "Reverse exterior view of the four residences and their roof forms" },
-      { src: "assets/models/views/el-portal/courtyard.webp", title: "Shared courtyard", detail: "Exterior composition", alt: "Closer view of the residences and courtyard canopy arrangement" },
+      { src: "assets/models/views/el-portal/courtyard.webp", title: "Shared courtyard", detail: "Paving and landscape", alt: "Closer view of the residences around the paved shared courtyard and planted gardens" },
       { src: "assets/models/views/el-portal/residence.webp", title: "Entrance and canopy", detail: "Façade study", alt: "Closer external view of a residence showing the entrance and canopy" },
-      { src: "assets/models/views/el-portal/facade.webp", title: "External envelope", detail: "Façade detail", alt: "Closer study of the residence roof and exterior wall openings" }
+      { src: "assets/models/views/el-portal/facade.webp", title: "External envelope", detail: "Façade detail", alt: "Closer study of the residence roof, exterior wall openings and timber screens" },
+      { src: "assets/models/views/el-portal/landscape.webp", title: "Planted garden and seating", detail: "Landscape detail", alt: "Detailed scale model of timber benches, paving, miniature trees and planting enclosed by timber screens" }
     ]
   },
   "aguila-mora": {
@@ -134,6 +135,7 @@ function selectProject(id, updateAddress = true) {
   if (!projects[id]) return;
   selected = id;
   const project = projects[id];
+  container.dataset.project = id;
   for (const button of buttons) {
     button.setAttribute("aria-pressed", String(button.dataset.project === id));
   }

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore interactive exterior architectural models by Vanesa Suing Aravena."><meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="Explore interactive exterior architectural models by Vanesa Suing Aravena."><meta name="theme-color" content="#242628">
   <title>3D models — Vanesa Suing Aravena</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="styles.css">
@@ -43,7 +43,7 @@
   <p>Hold and drag each architectural model to rotate around the complete building, examining its massing, materials and façades from different angles.</p>
 </section>
 <section class="model-section max-width">
-  <div class="category-heading"><div><p class="project-type">Exterior studies</p><h2 id="exterior-project-title">El Portal Multifamily</h2></div><p id="exterior-project-description">Four residences and their exterior envelope, shared site and roof forms.</p></div>
+  <div class="category-heading"><div><p class="project-type">Exterior studies</p><h2 id="exterior-project-title">El Portal Multifamily</h2></div><p id="exterior-project-description">Four residences framed as a textured architectural scale model, with paved paths, planted gardens and outdoor seating.</p></div>
   <div class="exterior-projects" aria-label="Choose a project">
     <button type="button" class="exterior-project" data-project="el-portal" aria-pressed="true">
       <img src="assets/models/views/el-portal/overview.webp" alt="" width="160" height="100"><span><strong>El Portal Multifamily</strong><small>Residential development</small></span><span class="project-select-chevron" aria-hidden="true">↗</span>
@@ -56,8 +56,8 @@
     <a href="#interactive-model">Interactive model</a>
     <a href="#rendered-views" id="rendered-views-link">Rendered views <span aria-hidden="true">↓</span></a>
   </nav>
-  <div class="model-frame exterior-frame" id="interactive-model">
-    <model-viewer id="building-model" src="assets/models/el-portal-exterior.glb" poster="assets/models/el-portal-exterior.webp" alt="Interactive exterior architectural model of El Portal" camera-controls disable-pan disable-zoom disable-tap orbit-sensitivity="1" interpolation-decay="16" touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="0.85" camera-orbit="45deg 55deg 90%" field-of-view="30deg" min-camera-orbit="auto 24deg auto" max-camera-orbit="auto 85deg auto" loading="eager" interaction-prompt="none"></model-viewer>
+  <div class="model-frame exterior-frame" id="interactive-model" data-project="el-portal">
+    <model-viewer id="building-model" src="assets/models/el-portal-exterior.glb?v=maqueta-materials" poster="assets/models/el-portal-exterior.webp?v=maqueta-materials" alt="Interactive exterior architectural model of El Portal" camera-controls disable-pan disable-zoom disable-tap orbit-sensitivity="1" interpolation-decay="16" touch-action="pan-y" shadow-intensity="1" shadow-softness="0.8" exposure="0.85" camera-orbit="45deg 55deg 90%" field-of-view="30deg" min-camera-orbit="auto 24deg auto" max-camera-orbit="auto 85deg auto" loading="eager" interaction-prompt="none"></model-viewer>
     <p id="model-message" class="model-message" role="status">Loading exterior model…</p>
     <div class="model-top"><span id="exterior-viewer-title">El Portal Multifamily</span><button type="button" class="model-control" id="model-fullscreen" aria-label="Expand model viewer" title="Full screen">⛶</button></div>
     <div class="model-bottom exterior-controls"><span>Hold and drag to rotate · Swipe on mobile</span><div class="orbit-actions"><button type="button" class="model-control" id="model-left" aria-label="Rotate model left 90 degrees" title="Previous façade">←</button><button type="button" class="model-control reset-model" id="model-reset">Reset view ↻</button><button type="button" class="model-control" id="model-right" aria-label="Rotate model right 90 degrees" title="Next façade">→</button></div></div>

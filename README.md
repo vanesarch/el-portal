@@ -11,6 +11,10 @@ To add another exterior project, prepare a compressed GLB containing the exterio
 
 The site uses relative URLs and requires no server or build step. Publish the repository root from the main branch. To preview locally, run a static HTTP server in the repository root.
 
+## Visual identity
+
+The portfolio uses #ff7b00 as its signature orange with graphite (#242628), neutral gray (#eaeae8) and paper gray (#f4f4f2). Use orange on graphite for major titles and the name, and for active controls and small accents. Use the darker accessible orange for small text on gray.
+
 ## Credits
 
 Project model, imagery and architectural visualisation: Vanesa Suing Aravena.
