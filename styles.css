@@ -532,3 +532,17 @@ h1 span { color: var(--brand); }
 }
 
 .intro-copy .text-link > span { color: inherit; }
+
+/* Keep six-view project galleries balanced while retaining the feature layout for five views. */
+.model-gallery:has(> .model-gallery-card:nth-child(6):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.model-gallery:has(> .model-gallery-card:nth-child(6):last-child) .model-gallery-card:first-child {
+  grid-column: auto;
+  grid-row: auto;
+}
+@media (max-width: 700px) {
+  .model-gallery:has(> .model-gallery-card:nth-child(6):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
