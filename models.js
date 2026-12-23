@@ -4,14 +4,30 @@ const projects = {
     model: "assets/models/el-portal-exterior.glb",
     poster: "assets/models/el-portal-exterior.webp",
     orbit: "45deg 55deg",
-    description: "Four residences and their exterior envelope, shared site and roof forms."
+    description: "Four residences and their exterior envelope, shared site and roof forms.",
+    viewAspect: "4 / 3",
+    views: [
+      { src: "assets/models/views/el-portal/overview.webp", title: "Overall site composition", detail: "Axonometric", alt: "Rendered scale model showing all four residences and their central courtyard" },
+      { src: "assets/models/views/el-portal/rear.webp", title: "Opposite site perspective", detail: "Axonometric", alt: "Reverse exterior view of the four residences and their roof forms" },
+      { src: "assets/models/views/el-portal/courtyard.webp", title: "Shared courtyard", detail: "Exterior composition", alt: "Closer view of the residences and courtyard canopy arrangement" },
+      { src: "assets/models/views/el-portal/residence.webp", title: "Entrance and canopy", detail: "Façade study", alt: "Closer external view of a residence showing the entrance and canopy" },
+      { src: "assets/models/views/el-portal/facade.webp", title: "External envelope", detail: "Façade detail", alt: "Closer study of the residence roof and exterior wall openings" }
+    ]
   },
   "aguila-mora": {
     name: "Casa Águila Mora",
     model: "assets/models/aguila-mora.glb",
     poster: "assets/models/aguila-mora.webp",
     orbit: "45deg 55deg",
-    description: "A study of the building’s exterior massing, screened façades and structural composition."
+    description: "A study of the building’s exterior massing, screened façades and structural composition.",
+    viewAspect: "1",
+    views: [
+      { src: "assets/models/views/aguila-mora/overview.webp", title: "Overall model", detail: "Axonometric", alt: "Rendered architectural scale model of Casa Águila Mora showing its complete form" },
+      { src: "assets/models/views/aguila-mora/longitudinal.webp", title: "Longitudinal façade", detail: "Exterior perspective", alt: "Architectural scale model viewed along the longitudinal façade" },
+      { src: "assets/models/views/aguila-mora/rear.webp", title: "Rear perspective", detail: "Axonometric", alt: "Architectural scale model from the reverse exterior angle" },
+      { src: "assets/models/views/aguila-mora/terrace.webp", title: "Terrace and structure", detail: "Exterior detail", alt: "Close-up of the terrace, columns, and external frame of Casa Águila Mora" },
+      { src: "assets/models/views/aguila-mora/screens.webp", title: "Perforated screens", detail: "Material detail", alt: "Detailed exterior view of the wooden perforated façade screens" }
+    ]
   }
 };
 
@@ -23,6 +39,88 @@ const projectTitle = document.getElementById("exterior-project-title");
 const projectDescription = document.getElementById("exterior-project-description");
 const viewerTitle = document.getElementById("exterior-viewer-title");
 let selected = "el-portal";
+
+const gallery = document.getElementById("model-gallery");
+const gallerySection = document.getElementById("rendered-views");
+const galleryLink = document.getElementById("rendered-views-link");
+const imageDialog = document.getElementById("model-image-dialog");
+const dialogPicture = document.getElementById("image-dialog-picture");
+const dialogTitle = document.getElementById("image-dialog-title");
+const dialogCounter = document.getElementById("image-dialog-counter");
+const dialogProject = document.getElementById("image-dialog-project");
+let galleryProject = null;
+let activeImage = 0;
+let galleryTrigger = null;
+
+function renderGallery(id) {
+  if (galleryProject === id) return;
+  galleryProject = id;
+  const project = projects[id];
+  const views = project.views || [];
+  gallerySection.hidden = galleryLink.hidden = views.length === 0;
+  gallery.style.setProperty("--view-aspect", project.viewAspect || "1");
+  gallery.replaceChildren();
+
+  views.forEach((view, index) => {
+    const figure = document.createElement("figure");
+    figure.className = "model-gallery-card";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "model-gallery-trigger";
+    button.setAttribute("aria-label", "Enlarge " + view.title);
+    const image = document.createElement("img");
+    image.src = view.src;
+    image.alt = view.alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    const icon = document.createElement("span");
+    icon.className = "view-enlarge";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = "↗";
+    button.append(image, icon);
+    button.addEventListener("click", () => {
+      galleryTrigger = button;
+      showImage(index);
+      if (typeof imageDialog.showModal === "function") imageDialog.showModal();
+      else window.open(view.src, "_blank", "noopener");
+    });
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = view.title;
+    const detail = document.createElement("span");
+    detail.textContent = view.detail;
+    caption.appendChild(detail);
+    figure.append(button, caption);
+    gallery.appendChild(figure);
+  });
+}
+
+function showImage(index) {
+  const project = projects[galleryProject];
+  const views = project.views;
+  activeImage = (index + views.length) % views.length;
+  const view = views[activeImage];
+  dialogPicture.src = view.src;
+  dialogPicture.alt = view.alt;
+  dialogTitle.textContent = view.title;
+  dialogProject.textContent = project.name;
+  dialogCounter.textContent = (activeImage + 1) + " / " + views.length;
+}
+
+document.getElementById("image-dialog-previous").addEventListener("click", () => showImage(activeImage - 1));
+document.getElementById("image-dialog-next").addEventListener("click", () => showImage(activeImage + 1));
+document.getElementById("image-dialog-close").addEventListener("click", () => imageDialog.close());
+imageDialog.addEventListener("keydown", event => {
+  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+    event.preventDefault();
+    showImage(activeImage + (event.key === "ArrowLeft" ? -1 : 1));
+  }
+});
+imageDialog.addEventListener("click", event => {
+  if (event.target === imageDialog) imageDialog.close();
+});
+imageDialog.addEventListener("close", () => galleryTrigger?.focus());
 
 function resetView() {
   model.cameraTarget = "auto auto auto";
@@ -40,6 +138,7 @@ function selectProject(id, updateAddress = true) {
     button.setAttribute("aria-pressed", String(button.dataset.project === id));
   }
   projectTitle.textContent = project.name;
+  renderGallery(id);
   projectDescription.textContent = project.description;
   viewerTitle.textContent = project.name;
   document.getElementById("related-model-work").hidden = id !== "el-portal";
@@ -81,6 +180,7 @@ document.getElementById("model-left").addEventListener("click", () => rotateBy(-
 document.getElementById("model-right").addEventListener("click", () => rotateBy(90));
 
 const requested = new URLSearchParams(location.search).get("project");
+renderGallery(projects[requested] ? requested : "el-portal");
 customElements.whenDefined("model-viewer").then(() => {
   selectProject(projects[requested] ? requested : "el-portal", false);
 });

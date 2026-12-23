@@ -300,3 +300,49 @@ model-viewer::part(default-progress-bar) { display: none; }@media (max-width: 61
   .secondary-project .featured-copy { grid-column: 1; grid-row: 2; }
 }
 .related-work[hidden] { display: none; }
+
+/* Rendered model photography */
+.model-view-nav { margin: 0 0 13px; display: flex; gap: 26px; padding: 0 0 10px; border-bottom: 1px solid var(--line); }
+.model-view-nav a { text-decoration: none; font-size: 14px; font-weight: 600; color: var(--olive); }
+.model-view-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#interactive-model, #rendered-views { scroll-margin-top: 22px; }
+.model-gallery-section { margin-top: 5px; padding: 35px 0 48px; border-top: 1px solid var(--line); }
+.model-gallery { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 23px 13px; align-items: start; }
+.model-gallery-card { margin: 0; min-width: 0; }
+.model-gallery-card:first-child { grid-column: span 2; grid-row: span 2; }
+.model-gallery-trigger { width: 100%; border: 0; padding: 0; display: block; background: #15171a; overflow: hidden; cursor: zoom-in; position: relative; }
+.model-gallery-trigger img { display: block; width: 100%; aspect-ratio: var(--view-aspect,1); height: auto; object-fit: contain; transition: transform .24s ease; }
+.model-gallery-trigger:hover img { transform: scale(1.025); }
+.model-gallery-trigger .view-enlarge { position: absolute; right: 11px; bottom: 11px; border-radius: 50%; width: 34px; height: 34px; display: grid; place-items: center; background: #191b19bc; color: white; border: 1px solid #ffffff6b; font-size: 20px; pointer-events: none; }
+.model-gallery-card figcaption { margin-top: 9px; font-size: 14px; color: var(--ink); line-height: 1.3; display: flex; align-items: flex-start; gap: 10px; }
+.model-gallery-card figcaption span { font-size: 12px; color: var(--muted); margin-left: auto; text-align: right; }
+.model-image-dialog { width: min(95vw, 1600px); max-width: 95vw; max-height: 94vh; padding: 16px 20px 20px; margin: auto; color: #f4f1eb; background: #181a1b; border: 1px solid #ffffff25; }
+.model-image-dialog::backdrop { background: #161816dc; }
+.image-dialog-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 15px; padding-bottom: 13px; }
+#image-dialog-project { display: block; font-size: 12px; color: #c4c0b6; }
+#image-dialog-title { font-size: 21px; font-weight: 500; letter-spacing: -.035em; margin: 2px 0 0; }
+.image-dialog-controls { display: flex; align-items: center; gap: 8px; }
+.image-dialog-controls button { display: grid; place-items: center; background: transparent; color: white; width: 43px; height: 43px; border: 1px solid #ffffff48; font-size: 23px; line-height: 1; }
+.image-dialog-controls button:hover { background: #f4f1eb; color: var(--ink); }
+#image-dialog-counter { min-width: 45px; font-size: 13px; text-align: center; color: #d5d1c7; }
+#image-dialog-picture { display: block; width: 100%; max-height: calc(94vh - 95px); object-fit: contain; background: #111315; }
+@media (max-width: 900px) {
+ .model-gallery { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 22px 12px; }
+ .model-gallery-card:first-child { grid-column: span 2; grid-row: auto; }
+}
+@media (max-width: 610px) {
+ #interactive-model, #rendered-views { scroll-margin-top: 90px; }
+ .model-view-nav { gap: 19px; }
+ .model-gallery-section { padding-top: 28px; padding-bottom: 35px; }
+ .model-gallery-card figcaption { font-size: 12px; display: block; }
+ .model-gallery-card figcaption span { display: block; text-align: left; margin: 3px 0 0; font-size: 11px; }
+ .model-gallery-trigger .view-enlarge { width: 29px; height: 29px; right: 7px; bottom: 7px; }
+ .model-image-dialog { max-width: 100vw; width: 100vw; padding: 10px; }
+ .image-dialog-toolbar { flex-wrap: wrap; gap: 7px; }
+ .image-dialog-controls { margin-left: auto; }
+ .image-dialog-controls button { width: 35px; height: 35px; }
+ #image-dialog-picture { max-height: calc(94vh - 130px); }
+}
+@media (prefers-reduced-motion: reduce) { .model-gallery-trigger img { transition: none; } }
+
+.model-gallery-section[hidden], .model-view-nav a[hidden] { display: none; }

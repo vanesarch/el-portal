@@ -7,7 +7,7 @@ A responsive static architecture portfolio hosted on GitHub Pages.
 - 3D Models: interactive exterior models of El Portal Multifamily and Casa Águila Mora, compressed as glTF with Draco. A project selector switches the model and preview. Hold and drag to orbit, or use the 90° controls. The camera stays centered, with panning, zoom and tap-to-recenter disabled.
 - Visualisation: six Blender-rendered 360° panoramas, project imagery and film.
 
-To add another exterior project, prepare a compressed GLB containing the exterior shell and a WebP preview, place them in assets/models, add the project record in models.js, and add its selector button in models.html. Omit interior furnishings from exterior models.
+To add another exterior project, prepare a compressed GLB containing the exterior shell and a WebP preview, place them in assets/models, add the project record in models.js, and add its selector button in models.html. Omit interior furnishings from exterior models. Add curated exterior renders as WebP files under assets/models/views/<project>, then add their titles, captions, alt text and image aspect ratio to the project record in models.js. The rendered-views gallery and image dialog are generated from that record.
 
 The site uses relative URLs and requires no server or build step. Publish the repository root from the main branch. To preview locally, run a static HTTP server in the repository root.
 
