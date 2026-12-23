@@ -1,6 +1,6 @@
-# Vanesa Suing Aravena — Architecture portfolio
+# Vanesa Suing Aravena — Portfolio
 
-A responsive static architecture portfolio hosted on GitHub Pages.
+A responsive static portfolio of projects and representations hosted on GitHub Pages.
 
 - Home: selected work and professional profile.
 - Drawings: model-derived floor plan, site plan and elevation studies from the supplied El Portal IFC export.
@@ -13,7 +13,7 @@ The site uses relative URLs and requires no server or build step. Publish the re
 
 ## Visual identity
 
-The portfolio uses #ff7b00 as its signature orange with graphite (#242628), neutral gray (#eaeae8) and paper gray (#f4f4f2). Use orange on graphite for major titles and the name, and for active controls and small accents. Use the darker accessible orange for small text on gray.
+The portfolio uses graphite (#242628), neutral gray (#eaeae8) and paper gray (#f4f4f2). Signature orange (#ff7b00) outlines white contact controls and highlights small accents. Headings use #d75f00 for large orange text and #a74c00 for smaller orange text on gray.
 
 ## Credits
 
