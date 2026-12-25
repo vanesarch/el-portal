@@ -571,6 +571,9 @@ h1 span { color: var(--brand); }
   html { scroll-padding-top: 105px; }
   #interactive-model, #rendered-views { scroll-margin-top: 10px; }
 }
+@media (max-width: 480px) {
+  html { scroll-padding-top: 138px; }
+}
 @media (max-width: 360px) {
   .site-header > nav { gap: 4px 7px; }
   .site-header > nav a { font-size: 11px; }
