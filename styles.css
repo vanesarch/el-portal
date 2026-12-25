@@ -596,3 +596,13 @@ h1 span { color: var(--brand); }
 .private-gallery a { display: block; cursor: zoom-in; }
 @media (min-width: 951px) { .locations { grid-template-columns: repeat(5,minmax(0,1fr)); } }
 @media (max-width: 610px) { .private-gallery { grid-template-columns: 1fr; gap: 18px; } .private-gallery-title { margin-top: 34px; } }
+
+/* Three project options and Casa Patio studio backdrop */
+@media (min-width: 980px) {
+  .exterior-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.exterior-frame[data-project="casa-patio"],
+.exterior-frame[data-project="casa-patio"] model-viewer { background: #15171b; }
+.exterior-frame[data-project="casa-patio"] .model-top,
+.exterior-frame[data-project="casa-patio"] .model-bottom { color: #f6f1e7; }
+.exterior-frame[data-project="casa-patio"] .model-message { background: #15171bdb; color: #f6f1e7; }

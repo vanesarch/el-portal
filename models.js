@@ -29,6 +29,52 @@ const projects = {
       { src: "assets/models/views/aguila-mora/terrace.webp", title: "Terrace and structure", detail: "Exterior detail", alt: "Close-up of the terrace, columns, and external frame of Casa Águila Mora" },
       { src: "assets/models/views/aguila-mora/screens.webp", title: "Perforated screens", detail: "Material detail", alt: "Detailed exterior view of the wooden perforated façade screens" }
     ]
+  },
+  "casa-patio": {
+    "name": "Casa Patio",
+    "model": "assets/models/casa-patio.glb",
+    "poster": "assets/models/casa-patio.webp",
+    "orbit": "135deg 53deg",
+    "description": "A single-storey home arranged around a planted courtyard, presented as a scale model in ivory, warm stone and timber.",
+    "viewAspect": "4 / 3",
+    "views": [
+      {
+        "src": "assets/models/views/casa-patio/overview.webp",
+        "title": "Overall composition",
+        "detail": "Axonometric",
+        "alt": "Complete Casa Patio model with four roof planes around the central courtyard, exterior terrace and layered display base"
+      },
+      {
+        "src": "assets/models/views/casa-patio/rear.webp",
+        "title": "Opposite perspective",
+        "detail": "Axonometric",
+        "alt": "Casa Patio seen from the opposite corner, showing exterior walls, projecting roofs and planting"
+      },
+      {
+        "src": "assets/models/views/casa-patio/courtyard.webp",
+        "title": "Central courtyard",
+        "detail": "Courtyard and planting",
+        "alt": "Overhead detail of the open central courtyard with paving, planting, miniature tree and timber bench"
+      },
+      {
+        "src": "assets/models/views/casa-patio/terrace.webp",
+        "title": "Terrace and entrance",
+        "detail": "Exterior composition",
+        "alt": "Exterior terrace and entrance with the original seating, paving and glazed façade"
+      },
+      {
+        "src": "assets/models/views/casa-patio/screens.webp",
+        "title": "Screens and eaves",
+        "detail": "Material detail",
+        "alt": "Close view of the perforated masonry screens and exposed timber at the roof edge"
+      },
+      {
+        "src": "assets/models/views/casa-patio/gallery.webp",
+        "title": "Courtyard gallery",
+        "detail": "Glazing and timber",
+        "alt": "View across the central patio towards the timber gallery and warmly lit glazed walls"
+      }
+    ]
   }
 };
 
@@ -182,9 +228,9 @@ document.getElementById("model-left").addEventListener("click", () => rotateBy(-
 document.getElementById("model-right").addEventListener("click", () => rotateBy(90));
 
 const requested = new URLSearchParams(location.search).get("project");
-renderGallery(projects[requested] ? requested : "el-portal");
+renderGallery(Object.hasOwn(projects, requested) ? requested : "el-portal");
 customElements.whenDefined("model-viewer").then(() => {
-  selectProject(projects[requested] ? requested : "el-portal", false);
+  selectProject(Object.hasOwn(projects, requested) ? requested : "el-portal", false);
 });
 const fullscreenButton = document.getElementById("model-fullscreen");
 if (!container.requestFullscreen) fullscreenButton.hidden = true;
